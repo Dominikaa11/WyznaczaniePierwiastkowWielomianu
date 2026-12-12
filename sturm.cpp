@@ -63,7 +63,7 @@ int metoda_wprowadzania_przeciwnych_znakow(const vector<vector<double>>& ciag_st
 		for (double c : ciag_sturma[i]) {
 			maks = max(maks, fabs(c));
 		}
-		if (fabs(wartosc_wiel_w_pkt) < 1e-12*maks) {
+		if (fabs(wartosc_wiel_w_pkt) <= 1e-12*maks) {
 			continue;
 		}
 		int znak_wartosci = (wartosc_wiel_w_pkt > 0) ? 1 : -1;
