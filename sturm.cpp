@@ -4,10 +4,12 @@
 
 using namespace std;
 
+//zwraca stopien wielomianu
 int stopien_wiel(const vector<double>& wielomian) {
 	return (int)wielomian.size() - 1;
 }
 
+//wyznacza wsp pochodnej 
 vector<double> pochodna(const vector<double>& wielomian) {
 	int stopien = stopien_wiel(wielomian);
 	if (stopien <= 0) {
@@ -22,6 +24,7 @@ vector<double> pochodna(const vector<double>& wielomian) {
 	return wynik_pochodnej;
 }
 
+//liczy wartosc wielomianu
 double schemat_hornera(const vector<double>& wielomian, double x) {
 	double wartosc_wielomianu = 0;
 	for (int i = stopien_wiel(wielomian); i >= 0; i--) {
@@ -30,6 +33,7 @@ double schemat_hornera(const vector<double>& wielomian, double x) {
 	return wartosc_wielomianu;
 }
 
+//dzieli wielomiany, z - iloraz, a - reszta z dzielenia
 void metoda_dzielenia(const vector<double>& x, const vector<double>& y, vector<double>& z, vector<double>& a) {
 	int stopien_x = stopien_wiel(x);
 	int stopien_y = stopien_wiel(y);
@@ -53,10 +57,10 @@ void metoda_dzielenia(const vector<double>& x, const vector<double>& y, vector<d
 	while (!a.empty() && fabs(a.back()) < eps) a.pop_back();
 }
 
-
+//liczy liczbe zmian znakow
 int metoda_wprowadzania_przeciwnych_znakow(const vector<vector<double>>& ciag_sturma, double x) {
 	int wprowadzone_zmiany = 0;
-	int znak = 0;
+	int znak = 0; //ostatni niezerowy znak 1 - dod, -1 - ujemny, 0 - poczatkowy
 	for (size_t i = 0; i < ciag_sturma.size(); ++i) {
 		double wartosc_wiel_w_pkt = schemat_hornera(ciag_sturma[i], x);
 		double maks = 0;
@@ -75,6 +79,7 @@ int metoda_wprowadzania_przeciwnych_znakow(const vector<vector<double>>& ciag_st
 	return wprowadzone_zmiany;
 }
 
+//liczba roznych pierwiastkow rzeczywistych wielomianu w przedziale
 int ile_pierwiastkow(const vector<vector<double>>& ciag_sturma, double a, double b) {
 	return metoda_wprowadzania_przeciwnych_znakow(ciag_sturma, a) - metoda_wprowadzania_przeciwnych_znakow(ciag_sturma, b);
 }

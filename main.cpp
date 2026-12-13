@@ -5,8 +5,15 @@
 #include "test.h"
 
 using namespace std;
+
+
 void metoda_wczytania_wiel(vector<double>& wielomian, double& a, double& b) {
+	//Funkcja zwraca stopien wielomianu
+	//wielomian[out] - wektor ze wspolczynnikami wielomianu
+	//a - lewy koniec przedzialu,  b - prawy koniec przedzialu
+
 	int stopien_wielomianu = 0;
+	//petla sprawdzajaca poprawnosc podanego stopnia
 	while (stopien_wielomianu < 1) {
 		cout << "Podaj stopien wielomianu (liczba calkowita >= 1): ";
 		if (!(cin >> stopien_wielomianu) || stopien_wielomianu < 1) {
@@ -17,7 +24,7 @@ void metoda_wczytania_wiel(vector<double>& wielomian, double& a, double& b) {
 		}
 	}
 
-	wielomian.assign(stopien_wielomianu + 1, 0.0);
+	wielomian.assign(stopien_wielomianu + 1, 0.0); //wypelnij wektor 0
 	cout << "Wspolczynniki wielomianu (od najwyzszej potegi):" << endl;
 	for (int i = stopien_wielomianu; i >= 0; i--) {
 		cout << "a" << i << " = ";
@@ -31,6 +38,7 @@ void metoda_wczytania_wiel(vector<double>& wielomian, double& a, double& b) {
 		}
 	}
 
+	//wczytanie przedzialu [a,b]
 	while (true) {
 		cout << "Wprowadz przedzial (a b, gdzie a < b): ";
 		if (cin >> a >> b && a < b) {
@@ -44,10 +52,11 @@ void metoda_wczytania_wiel(vector<double>& wielomian, double& a, double& b) {
 
 
 int main(int argc, char** argv) {
-	if (argc > 1 && strcmp(argv[1], "test") == 0) {
+// argc - liczba argumentow z wiersza polecen, argv - tab wsk na napisy = arg wiersza polecen  
+	if (argc > 1 && strcmp(argv[1], "test") == 0) { //czy wpisano min 1 arg
 		return przeprowadz_testy();
 	}
-
+	//wczytanie stopnnia, wsp i krancow przedzialu [a,b]
 	vector<double> wielomian;
 	double a, b;
 	metoda_wczytania_wiel(wielomian, a, b);

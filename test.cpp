@@ -4,6 +4,7 @@
 #include "sturm.h"
 using namespace std;
 
+//wywoluje pojedynczy test
 bool testy(const vector<double>& wielomian, double a, double b, int pierwiastki, const string& nazwa_testu) {
 	int wynik_testu = ile_pierwiastkow(metoda_sturma(wielomian), a, b);
 	bool ok = (pierwiastki == wynik_testu);
