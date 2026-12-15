@@ -1,0 +1,40 @@
+# Foldery budowania CMake i Visual Studio
+/build/
+/build-*/
+/out/
+.vs/
+CMakeCache.txt
+CMakeLists.txt.user
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+
+# Pliki skompilowane i wykonywalne
+*.slo
+*.lo
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.app
+Projekt
+main
+
+# Pliki wygenerowane przez program
+*.png
+
+# Pliki œrodowisk IDE / edytorów
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.vsproj
+*.user
+*~
