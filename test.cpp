@@ -93,6 +93,8 @@ int przeprowadz_testy() {
 	tb({ 5, 2, 1 }, -100, 100, {}, "x^2 + 2x + 5 (brak pierwiastkow)");
 	tb({ 720, -1764, 1624, -735, 175, -21, 1 }, 0, 7, { 1, 2, 3, 4, 5, 6 }, "(x-1)...(x-6)");
 	tb({ 2e-9, -3e-9, 1e-9 }, 0, 3, { 1, 2 }, "1e-9 (x-1)(x-2)");
+	tb({ -1, 0, 1 }, -1, 5, { 1 }, "x^2 - 1 na (-1,5]: pierwiastek w lewym koncu a");
+    tb({ 0, -0.3, 1 }, -2, 2, { 0, 0.3 }, "x^2 - 0.3x: pierwiastek w punkcie podzialu");
 
 	cout << endl << "Zaliczono " << ok << "/" << razem << " testow" << endl;
 	return ok == razem ? 0 : 1;
