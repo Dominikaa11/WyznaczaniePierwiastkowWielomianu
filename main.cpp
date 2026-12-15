@@ -1,10 +1,15 @@
 #include <iostream>
 #include <vector>
 #include <cstring>
+<<<<<<< HEAD
 #include <iomanip>
 #include "sturm.h"
 #include "test.h"
 #include "bisekcja.h"
+=======
+#include "sturm.h"
+#include "test.h"
+>>>>>>> a80d79cfed520608458e43504d379f4522a770ba
 
 using namespace std;
 
@@ -58,8 +63,11 @@ int main(int argc, char** argv) {
 	if (argc > 1 && strcmp(argv[1], "test") == 0) { //czy wpisano min 1 arg
 		return przeprowadz_testy();
 	}
+<<<<<<< HEAD
 
 	cout << setprecision(12);
+=======
+>>>>>>> a80d79cfed520608458e43504d379f4522a770ba
 	//wczytanie stopnnia, wsp i krancow przedzialu [a,b]
 	vector<double> wielomian;
 	double a, b;
@@ -68,6 +76,7 @@ int main(int argc, char** argv) {
 	vector<vector<double>> ciag = metoda_sturma(wielomian);
 	cout << "Liczba wielomianow w ciagu Sturma: " << ciag.size() << endl;
 	cout << "Liczba pierwiastkow w (" << a << ", " << b << "]: " << ile_pierwiastkow(ciag, a, b) << endl;
+<<<<<<< HEAD
 
 	// izolowanie przedzialow, kazdy ma tylko 1 pierwiastek
 	vector<Przedzial> przedzialy;
@@ -106,5 +115,7 @@ int main(int argc, char** argv) {
 
 	if(zgodne) cout << "Liczba i polozenie pierwiastkow zgadzaja sie z ciagiem Sturma" << endl;
 
+=======
+>>>>>>> a80d79cfed520608458e43504d379f4522a770ba
 	return 0;
 } 
