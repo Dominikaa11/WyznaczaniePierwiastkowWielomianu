@@ -2,6 +2,8 @@
 #include <vector>
 #include <cstring>
 #include <iomanip>
+#include <cmath>
+#include <algorithm>
 #include "sturm.h"
 #include "test.h"
 #include "bisekcja.h"
@@ -70,7 +72,7 @@ int main(int argc, char** argv) {
 	cout << "Liczba pierwiastkow w (" << a << ", " << b << "]: " << ile_pierwiastkow(ciag, a, b) << endl;
 
 	// izolowanie przedzialow, kazdy ma tylko 1 pierwiastek
-	vector<Przedzial> przedzialy;
+	vector<Przedzial> przedzialy; // wyizolowane przedzialy
 	izoluj(ciag, a, b, przedzialy);
 
 	// usuniecie poteg z wielomianu (nie zmienia to miejsc zerowych)
@@ -88,7 +90,7 @@ int main(int argc, char** argv) {
 	//sprawdzenie poprawnosci znalezionych pierwiastkow
 	bool zgodne = true;
 
-	//liczba
+	//czy liczba znalezionych pierwiastkow zgadza sie ze sturmem
 	if ((int)pierwiastki.size() != ile_pierwiastkow(ciag, a, b)) {
 		zgodne = false;
 		cout << "Liczba pierwiastkow nie zgadza sie ze Sturmem" << endl;
@@ -101,6 +103,15 @@ int main(int argc, char** argv) {
 		if(ile_pierwiastkow(ciag, lewy, prawy) != 1){
 			zgodne = false;
 			cout << "Pierwiastek " << i + 1 << " (" << x << ") nie zgadza sie ze Sturmem" << endl;
+		}
+
+		// czy x jest naprawde pierwiastkiem (f musi zmienic znak obok x)
+		double d = 1e-8 * max(1.0, fabs(x));
+		double f_lewo = schemat_hornera(pojedynczy_wielomian, x - d);
+		double f_prawo = schemat_hornera(pojedynczy_wielomian, x + d);
+		if (f_lewo * f_prawo > 0) {
+			zgodne = false;
+			cout << "x = " << x << " nie jest pierwiastkiem (brak zmiany znaku)" << endl;
 		}
 	}
 
