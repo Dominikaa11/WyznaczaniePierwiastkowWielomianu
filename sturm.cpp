@@ -28,7 +28,7 @@ vector<double> pochodna(const vector<double>& wielomian) {
 double schemat_hornera(const vector<double>& wielomian, double x) {
 	double wartosc_wielomianu = 0;
 	for (int i = stopien_wiel(wielomian); i >= 0; i--) {
-		wartosc_wielomianu = x * wartosc_wielomianu + wielomian[i];
+		wartosc_wielomianu = x * wartosc_wielomianu + wielomian[i]; //mnoze wynik przez x i dodaje kolejny wspolczynnik
 	}
 	return wartosc_wielomianu;
 }
@@ -37,22 +37,22 @@ double schemat_hornera(const vector<double>& wielomian, double x) {
 void metoda_dzielenia(const vector<double>& x, const vector<double>& y, vector<double>& z, vector<double>& a) {
 	int stopien_x = stopien_wiel(x);
 	int stopien_y = stopien_wiel(y);
-	a = x;
+	a = x; 
 	if (stopien_y > stopien_x) {
 		z.clear();
 		return;
 	}
-	z.assign(stopien_x - stopien_y + 1, 0.0);
+	z.assign(stopien_x - stopien_y + 1, 0.0); // odejmowanie - stopien ilorazu
 	for (int i = stopien_x - stopien_y; i >= 0; i--) {
 		double b = a[i + stopien_y] / y[stopien_y];
-		z[i] = b;
+		z[i] = b; //b - wspolczynnik ilorazu
 		for (int j = 0; j <= stopien_y; j++) {
-			a[i + j] -= b * y[j];
+			a[i + j] -= b * y[j]; // -b*y przesuniete o i
 		}
 	}
 	a.resize(stopien_y);
 	double maks = 0;
-	for (double c : x) maks = max(maks, fabs(c));
+	for (double c : x) maks = max(maks, fabs(c)); //po wszystkich elementach szuka max wsp dzielnej
 	double eps = 1e-9 * maks;
 	while (!a.empty() && fabs(a.back()) < eps) a.pop_back();
 }
